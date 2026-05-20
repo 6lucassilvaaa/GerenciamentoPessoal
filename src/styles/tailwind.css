@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F0F14;
+  --foreground: #E8E6F0;
+  --primary: #6D63F5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E1B2E;
+  --secondary-foreground: #A89FD8;
+  --accent: #22D3EE;
+  --accent-foreground: #0F0F14;
+  --muted: #1A1826;
+  --muted-foreground: #7C7A9A;
+  --card: #16141F;
+  --card-foreground: #E8E6F0;
+  --border: #2A2740;
+  --input: #2A2740;
+  --ring: #6D63F5;
+  --radius: 12px;
+  --font-sans: var(--font-plus-jakarta-sans), sans-serif;
+
+  /* Subject colors */
+  --subject-db: #8B5CF6;
+  --subject-es: #3B82F6;
+  --subject-lp: #10B981;
+  --subject-fe: #F59E0B;
+  --subject-redes: #EF4444;
+  --subject-ext: #06B6D4;
+  --subject-pi: #A855F7;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .subject-db { color: #8B5CF6; }
+  .subject-es { color: #3B82F6; }
+  .subject-lp { color: #10B981; }
+  .subject-fe { color: #F59E0B; }
+  .subject-redes { color: #EF4444; }
+  .subject-ext { color: #06B6D4; }
+  .subject-pi { color: #A855F7; }
+
+  .bg-subject-db { background-color: #8B5CF6; }
+  .bg-subject-es { background-color: #3B82F6; }
+  .bg-subject-lp { background-color: #10B981; }
+  .bg-subject-fe { background-color: #F59E0B; }
+  .bg-subject-redes { background-color: #EF4444; }
+  .bg-subject-ext { background-color: #06B6D4; }
+  .bg-subject-pi { background-color: #A855F7; }
+
+  .sidebar-transition {
+    transition: width 300ms ease, transform 300ms ease;
+  }
+
+  .fade-in {
+    animation: fadeIn 200ms ease forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 200ms ease forwards;
+  }
+
+  .scale-enter {
+    animation: scaleEnter 150ms ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleEnter {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .card-hover {
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 8px 24px rgba(109, 99, 245, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .progress-bar-fill {
+    transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .attachment-zone {
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .attachment-zone:hover {
+    border-color: var(--primary);
+    background-color: rgba(109, 99, 245, 0.08);
+  }
+
+  .attachment-zone.drag-over {
+    border-color: var(--primary);
+    background-color: rgba(109, 99, 245, 0.08);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-semibold
+           transition-all duration-150 hover:opacity-90 active:scale-95 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 active:scale-95 flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-muted-foreground rounded-lg px-3 py-2 text-sm font-medium
+           transition-all duration-150 hover:bg-muted hover:text-foreground active:scale-95
+           flex items-center gap-2;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:border-primary transition-colors duration-150;
+  }
+
+  .card-base {
+    @apply bg-card rounded-2xl border border-border shadow-sm;
+  }
+
+  .badge-pending {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-amber-900/40 text-amber-300 border border-amber-700/50;
+  }
+
+  .badge-progress {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-blue-900/40 text-blue-300 border border-blue-700/50;
+  }
+
+  .badge-completed {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-emerald-900/40 text-emerald-300 border border-emerald-700/50;
+  }
+
+  .badge-overdue {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-red-900/40 text-red-300 border border-red-700/50;
+  }
+
+  .badge-high {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-red-900/40 text-red-300 border border-red-700/50;
+  }
+
+  .badge-medium {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-amber-900/40 text-amber-300 border border-amber-700/50;
+  }
+
+  .badge-low {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-slate-800/60 text-slate-400 border border-slate-600/50;
+  }
+}
